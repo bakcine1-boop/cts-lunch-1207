@@ -78,6 +78,9 @@
   .m:has(input:checked) .chk{background:var(--b);border-color:var(--b)}
   .m:has(input:checked) .chk svg{opacity:1}
   .req{margin-top:10px}
+  .note{display:none;margin-top:10px;border-color:var(--b)}
+  .note.on{display:block}
+  .note input{font-size:16.5px;padding:12px 0}
   .req input{font-size:16.5px;padding:12px 0}
 
   .drinks{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -171,6 +174,7 @@
       <div class="pl-tag">사옥 근처</div>
     </div>
     <div class="drinks" id="drinks"></div>
+    <div class="field note" id="noteBox"><input id="dnote" maxlength="40" placeholder=""></div>
     <div class="temp" id="temp">
       <label><input type="radio" name="temp" value="HOT" checked><span class="dot" style="background:#e5533d"></span>따뜻하게 HOT</label>
       <label><input type="radio" name="temp" value="ICE"><span class="dot" style="background:#4b9be0"></span>차갑게 ICE</label>
@@ -205,11 +209,11 @@ const MENUS = [
   { id:'토마토 계란 덮밥', img:'tomato', price:8000, lv:'mild', lvT:'순한 맛', desc:'토마토와 계란을 부드럽게 볶아' }
 ];
 const DRINKS = [
-  { id:'아메리카노 블루', price:1500, def:true, sub:'기본 원두' },
-  { id:'아메리카노 오렌지', price:1800, sub:'다른 원두 (+300원)' },
+  { id:'아메리카노 블루', price:1500, def:true, sub:'고소한 맛 · 기본' },
+  { id:'아메리카노 오렌지', price:1800, sub:'산미 있는 맛' },
   { id:'카페라떼', price:2500 },
   { id:'크림라떼(연유)', price:3300, best:true, sub:'달콤한 연유 라떼' },
-  { id:'유자차', price:3700, sub:'카페인 없음' },
+  { id:'차·기타', price:3700, priceT:'3,500~3,700원', sub:'유자차·캐모마일 등, 아래에 적기', ph:'어떤 차인지 적어 주세요 (예: 유자차, 캐모마일, 생강차)' },
   { id:'안 마심', price:0, none:true }
 ];
 const $ = id => document.getElementById(id);
@@ -224,17 +228,19 @@ $('menus').innerHTML = MENUS.map(m => `<label class="m">
   <div class="tx"><div class="nm">${m.id}</div><div class="pr">${won(m.price)}</div><div class="ds">${m.desc}</div><span class="lv ${m.lv}">${m.lvT}</span></div>
 </label>`).join('');
 $('drinks').innerHTML = DRINKS.map(d => `<label class="dk"><input type="radio" name="drink" value="${d.id}"${d.def?' checked':''}><span class="rd"></span>
-  <span class="dn">${d.id}${d.best?'<span class="best">대표</span>':''}${d.sub?`<small>${d.sub}</small>`:''}</span><span class="dp">${d.none?'':won(d.price)}</span></label>`).join('');
+  <span class="dn">${d.id}${d.best?'<span class="best">대표</span>':''}${d.sub?`<small>${d.sub}</small>`:''}</span><span class="dp">${d.none?'':(d.priceT||won(d.price))}</span></label>`).join('');
 
 const val = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value;
 const noDrink = () => val('drink') === '안 마심';
-const dTxt = (drink, temp) => esc(drink) + (drink && drink !== '안 마심' && temp ? ` ${esc(temp)}` : '');
+const dTxt = (drink, temp, dn) => esc(drink) + (dn ? ` (${esc(dn)})` : '') + (drink && drink !== '안 마심' && temp ? ` ${esc(temp)}` : '');
+const needNote = () => DRINKS.find(x => x.id === val('drink') && x.ph);
 const closed = Date.now() > new Date(CONFIG.DEADLINE).getTime();
 function refresh(){
   $('temp').classList.toggle('off', noDrink());
-  $('sum').innerHTML = `<b>${esc(val('menu'))}</b> · <b>${dTxt(val('drink'), val('temp'))}</b>`;
+  const nd = needNote(); $('noteBox').classList.toggle('on', !!nd); if (nd) $('dnote').placeholder = nd.ph;
+  $('sum').innerHTML = `<b>${esc(val('menu'))}</b> · <b>${dTxt(val('drink'), val('temp'), nd ? $('dnote').value.trim() : '')}</b>`;
 }
-document.addEventListener('change', refresh); refresh();
+document.addEventListener('change', refresh); document.addEventListener('input', e => { if (e.target.id === 'dnote') refresh(); }); refresh();
 if (closed){ $('closed').style.display='block'; $('go').disabled = true; $('go').textContent='신청 마감'; }
 
 function modal(title, body, buttons, ok=true){
@@ -244,26 +250,27 @@ function modal(title, body, buttons, ok=true){
 }
 const hide = () => $('modal').classList.remove('on');
 const reqTxt = r => r ? `<br><span style="opacity:.75">요청: ${esc(r)}</span>` : '';
-const showMine = j => { $('mine').style.display='block'; $('mine').innerHTML = `내 신청: <b>${esc(j.menu)}</b> · <b>${dTxt(j.drink, j.temp)}</b> <span style="opacity:.7">(다시 신청하면 바뀝니다)</span><a class="pre-l" href="${PRE_URL}">타워 쌓기 사전 예선 도전하기 →</a>`; };
+const showMine = j => { $('mine').style.display='block'; $('mine').innerHTML = `내 신청: <b>${esc(j.menu)}</b> · <b>${dTxt(j.drink, j.temp, j.dnote)}</b> <span style="opacity:.7">(다시 신청하면 바뀝니다)</span><a class="pre-l" href="${PRE_URL}">타워 쌓기 사전 예선 도전하기 →</a>`; };
 
 async function send(overwrite){
-  const data = { name:$('name').value.trim(), menu:val('menu'), req:$('req').value.trim(), drink:val('drink'), temp: noDrink() ? '' : val('temp'), overwrite:!!overwrite };
+  const data = { name:$('name').value.trim(), menu:val('menu'), req:$('req').value.trim(), drink:val('drink'), temp: noDrink() ? '' : val('temp'), dnote: needNote() ? $('dnote').value.trim() : '', overwrite:!!overwrite };
   $('go').disabled = true; $('go').textContent = '보내는 중...';
   try{
     const j = await (await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify(data) })).json();
     if (j.status==='exists'){
-      modal('이미 신청하셨어요', `${esc(data.name)} 님은 이미 신청하셨어요.<br>지금: <b>${esc(j.menu)} · ${dTxt(j.drink, j.temp)}</b><br>새로: <b>${esc(data.menu)} · ${dTxt(data.drink, data.temp)}</b><br>새로 고른 것으로 바꿀까요?`,
+      modal('이미 신청하셨어요', `${esc(data.name)} 님은 이미 신청하셨어요.<br>지금: <b>${esc(j.menu)} · ${dTxt(j.drink, j.temp, j.dnote)}</b><br>새로: <b>${esc(data.menu)} · ${dTxt(data.drink, data.temp, data.dnote)}</b><br>새로 고른 것으로 바꿀까요?`,
         [{label:'새로 고른 것으로 변경', on:()=>{hide(); send(true);}}, {label:'그대로 두기', cls:'sec', on:hide}], false);
     } else if (j.status==='ok' || j.status==='updated'){
       try { localStorage.setItem('lunch1207', data.name); } catch(e){}
       showMine(j);
-      modal(j.status==='ok'?'신청 완료':'변경 완료', `<b>${esc(data.name)}</b> 님<br><b>${esc(j.menu)}</b> · <b>${dTxt(j.drink, j.temp)}</b>${reqTxt(j.req)}<br><br><span class="pre-n">하나 더, <b>CTS 타워 쌓기 사전 예선</b>이 열렸어요.<br>12월 4일(금) 오전 10시까지 하루 3판, 1등은 12월 7일 개회 전에 시상합니다.</span>`, [{label:'타워 쌓기 사전 예선 도전하기', on:()=>{ location.href = PRE_URL; }}, {label:'닫기', cls:'sec', on:hide}]);
+      modal(j.status==='ok'?'신청 완료':'변경 완료', `<b>${esc(data.name)}</b> 님<br><b>${esc(j.menu)}</b> · <b>${dTxt(j.drink, j.temp, j.dnote)}</b>${reqTxt(j.req)}<br><br><span class="pre-n">하나 더, <b>CTS 타워 쌓기 사전 예선</b>이 열렸어요.<br>12월 4일(금) 오전 10시까지 하루 3판, 1등은 12월 7일 개회 전에 시상합니다.</span>`, [{label:'타워 쌓기 사전 예선 도전하기', on:()=>{ location.href = PRE_URL; }}, {label:'닫기', cls:'sec', on:hide}]);
     } else modal('신청이 안 됐어요', esc(j.message) || '잠시 후 다시 시도해 주세요.', [{label:'확인', on:hide}], false);
   }catch(e){ modal('연결이 원활하지 않아요', '잠시 후 다시 시도해 주세요.', [{label:'확인', on:hide}], false); }
   finally{ if(!closed){ $('go').disabled = false; $('go').textContent = '신청하기'; } }
 }
 $('go').onclick = () => {
   if (!$('name').value.trim()){ modal('이름을 적어 주세요', '', [{label:'확인', on:()=>{hide(); $('name').focus();}}], false); return; }
+  if (needNote() && !$('dnote').value.trim()){ modal('어떤 차인지 적어 주세요', '예: 유자차, 캐모마일, 생강차', [{label:'확인', on:()=>{hide(); $('dnote').focus();}}], false); return; }
   send(false);
 };
 (async () => {
@@ -274,7 +281,7 @@ $('go').onclick = () => {
     if (j.status==='found'){
       showMine(j);
       const set = (n, v) => { const el = document.querySelector(`input[name="${n}"][value="${v}"]`); if (el) el.checked = true; };
-      set('menu', j.menu); set('drink', j.drink); if (j.temp) set('temp', j.temp); if (j.req) $('req').value = j.req;
+      set('menu', j.menu); set('drink', j.drink); if (j.temp) set('temp', j.temp); if (j.req) $('req').value = j.req; if (j.dnote) $('dnote').value = j.dnote;
       refresh();
     }
   }catch(e){}
