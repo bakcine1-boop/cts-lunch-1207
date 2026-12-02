@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>12.7 페스티벌 점심·음료 신청</title>
+<meta property="og:title" content="12.7 페스티벌 점심·음료 신청">
+<meta property="og:description" content="취복루 점심과 시너지커피 음료를 12월 4일(금) 오전 10시까지 골라 주세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bakcine1-boop.github.io/cts-lunch-1207/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0053a1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--b:#0053a1;--b2:#003f7d;--y:#fbb315;--bg:#f3f6fa;--card:#fff;--ink:#111827;--sub:#5b6474;--line:#dfe5ee;--soft:#e9f0f8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word}
+  h1,h2,.n-t,.md-t{text-wrap:balance}
+
+  .hero{position:relative;color:#fff;background:var(--b) url(hero_bg.jpg) 70% center/cover;padding:calc(20px + env(safe-area-inset-top)) 0 30px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,63,125,.93) 0%,rgba(0,83,161,.86) 55%,rgba(0,83,161,.78) 100%)}
+  .hero>.in{position:relative;max-width:520px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,.9)}
+  .top img{height:24px;width:auto;display:block}
+  .top span{font-size:13.5px;font-weight:700;letter-spacing:-0.02em;text-align:right}
+  .hero h1{margin-top:26px;font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-0.04em}
+  .hero h1 em{font-style:normal;color:var(--y)}
+  .h-meta{margin-top:16px;display:grid;gap:6px}
+  .h-meta div{display:flex;gap:10px;font-size:15.5px;font-weight:600}
+  .h-meta b{flex:none;width:34px;color:rgba(255,255,255,.65);font-weight:700;font-size:14px;padding-top:1px}
+  .dl{display:inline-flex;align-items:center;gap:6px;margin-top:18px;background:var(--y);color:#1a1300;font-size:15px;font-weight:800;padding:8px 13px;border-radius:999px}
+  .dl i{width:7px;height:7px;border-radius:50%;background:#1a1300;display:block}
+
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px 150px}
+  .notice{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--y);border-radius:14px;padding:14px 16px}
+  .n-t{font-size:17px;font-weight:800}
+  .n-t em{font-style:normal;color:var(--b)}
+  .n-d{font-size:14.5px;color:var(--sub);margin-top:4px}
+  .n-d b{color:var(--ink)}
+  .mine{display:none;margin-top:12px;background:#ecf6ef;border:1px solid #cde5d5;border-radius:12px;padding:12px 15px;font-size:15px;color:#1d4d33}
+  .closed{display:none;margin-top:12px;background:#fdf0ee;border:1px solid #f0cdc6;border-radius:12px;padding:14px;font-size:15.5px;color:#a3261d;text-align:center;font-weight:700}
+
+  section{margin-top:28px}
+  .sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px}
+  h2{font-size:21px;font-weight:800;letter-spacing:-0.03em}
+  h2 small{font-size:14px;font-weight:700;color:var(--b);margin-left:6px;letter-spacing:0}
+  .sh span{font-size:13.5px;color:var(--sub);font-weight:600}
+  .field{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:2px 16px;transition:border-color .15s}
+  .field:focus-within{border-color:var(--b)}
+  .field input{width:100%;border:0;outline:0;background:transparent;font:inherit;font-size:19px;color:var(--ink);padding:13px 0}
+
+  .place{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:10px}
+  .pl-n{font-size:17.5px;font-weight:800}
+  .pl-n span{font-size:13px;font-weight:600;color:var(--sub);margin-left:4px}
+  .pl-m{font-size:14px;color:var(--sub);margin-top:2px}
+  .pl-tag{font-size:12.5px;font-weight:800;color:var(--b);background:var(--soft);padding:5px 9px;border-radius:999px;white-space:nowrap}
+
+  .menus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .m{position:relative;display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .m input{position:absolute;opacity:0;pointer-events:none}
+  .m .ph{aspect-ratio:4/3;background:#dde3ea;overflow:hidden}
+  .m .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .m .tx{padding:10px 12px 12px}
+  .m .nm{font-size:17px;font-weight:800;letter-spacing:-0.03em}
+  .m .pr{font-size:14px;color:var(--sub);font-weight:600;margin-top:1px}
+  .m .ds{font-size:13px;color:#6b7383;margin-top:5px;line-height:1.4}
+  .m .lv{display:inline-block;font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;margin-top:7px}
+  .lv.mild{background:#eef3e6;color:#47652a}
+  .lv.hot{background:#fdeceb;color:#b3261e}
+  .m .def{position:absolute;top:8px;left:8px;font-size:12px;font-weight:800;background:var(--y);color:#1a1300;padding:3px 8px;border-radius:999px}
+  .m .chk{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid #cfd6e0;display:grid;place-items:center}
+  .m .chk svg{opacity:0}
+  .m:has(input:checked){border-color:var(--b);box-shadow:0 0 0 3px rgba(0,83,161,.14)}
+  .m:has(input:checked) .chk{background:var(--b);border-color:var(--b)}
+  .m:has(input:checked) .chk svg{opacity:1}
+  .req{margin-top:10px}
+  .req input{font-size:16.5px;padding:12px 0}
+
+  .drinks{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .dk{position:relative;display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:13px 16px;cursor:pointer}
+  .dk+.dk{border-top:1px solid var(--line)}
+  .dk input{position:absolute;opacity:0;pointer-events:none}
+  .dk .rd{width:22px;height:22px;border-radius:50%;border:1.5px solid #c7cfdb;display:grid;place-items:center;background:#fff}
+  .dk .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--b);opacity:0}
+  .dk .dn{font-size:16.5px;font-weight:700}
+  .dk .dn small{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+  .dk .dn .best{display:inline-block;font-size:11px;font-weight:800;color:#7a4b00;background:#fff1cf;padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:2px}
+  .dk .dp{font-size:14.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+  .dk:has(input:checked){background:#f2f7fd}
+  .dk:has(input:checked) .rd{border-color:var(--b)}
+  .dk:has(input:checked) .rd::after{opacity:1}
+  .temp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .temp label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16.5px;font-weight:800;cursor:pointer}
+  .temp input{position:absolute;opacity:0;pointer-events:none}
+  .temp .dot{width:10px;height:10px;border-radius:50%}
+  .temp label:has(input:checked){border-color:var(--b);background:var(--b);color:#fff}
+  .temp.off{opacity:.35;pointer-events:none}
+
+  .made{margin-top:32px;background:#0b2340;color:#e8eef6;border-radius:18px;padding:18px}
+  .md-t{font-size:16.5px;font-weight:800}
+  .md-g{display:grid;gap:10px;margin-top:12px}
+  .md-g div{font-size:14px;line-height:1.55;color:#b9c6d6}
+  .md-g b{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--y);margin-bottom:2px}
+  .foot{margin-top:24px;font-size:12.5px;color:#7a8291;text-align:center;line-height:1.7}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(243,246,250,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:5}
+  .bar .in{max-width:520px;margin:0 auto}
+  .sum{font-size:14.5px;color:var(--sub);text-align:center;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sum b{color:var(--ink)}
+  button.go{width:100%;border:0;border-radius:14px;background:var(--b);color:#fff;font:inherit;font-size:19px;font-weight:800;padding:16px;cursor:pointer}
+  button.go:disabled{opacity:.45}
+
+  .modal{position:fixed;inset:0;background:rgba(10,20,35,.5);display:none;align-items:flex-end;justify-content:center;z-index:10}
+  .modal.on{display:flex}
+  .sheet{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));text-align:center}
+  .sheet .ic{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:#ecf6ef}
+  .sheet h3{font-size:22px;font-weight:800}
+  .sheet p{font-size:16px;color:var(--sub);margin-top:8px;line-height:1.6}
+  .sheet p b{color:var(--ink)}
+  .sheet .btns{display:grid;gap:8px;margin-top:18px}
+  .sheet button{border:0;border-radius:12px;font:inherit;font-size:18px;font-weight:800;padding:14px;cursor:pointer}
+  .sheet .pri{background:var(--b);color:#fff}
+  .sheet .sec{background:#eef1f5;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="top"><img src="cts_logo_w.png" alt="CTS기독교TV"><span>광역본부 AI 지식·활용 페스티벌</span></div>
+  <h1>12.7 점심 · 음료<br><em>미리 골라 주세요</em></h1>
+  <div class="h-meta">
+    <div><b>점심</b><span>취복루 · CTS 사옥 바로 옆</span></div>
+    <div><b>음료</b><span>시너지커피 노량진 본점</span></div>
+  </div>
+  <div class="dl"><i></i>12월 4일(금) 오전 10시 마감</div>
+</div></header>
+
+<div class="wrap">
+  <div class="notice">
+    <div class="n-t">신청하지 않으면 <em>해물버섯 덮밥</em>과 <em>아메리카노(HOT)</em>로 준비해요</div>
+    <div class="n-d">식당에 금요일 정오까지 메뉴를 알려야 해서 <b>12월 4일(금) 오전 10시</b>에 마감합니다. 1인 1메뉴, 음료 1잔입니다.</div>
+  </div>
+  <div class="mine" id="mine"></div>
+  <div class="closed" id="closed">신청이 마감되었습니다. 변경은 콘텐츠지원국에 말씀해 주세요.</div>
+
+  <section>
+    <div class="sh"><h2>이름</h2></div>
+    <div class="field"><input id="name" placeholder="홍길동" maxlength="20" autocomplete="name"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>점심 메뉴</h2><span>밥 메뉴 4가지 중 하나</span></div>
+    <div class="place">
+      <div><div class="pl-n">취복루 <span>聚福樓</span></div><div class="pl-m">노량진로 96 2층 · 정통 중화요리</div></div>
+      <div class="pl-tag">사옥 바로 옆</div>
+    </div>
+    <div class="menus" id="menus"></div>
+    <div class="field req"><input id="req" maxlength="40" placeholder="요청사항 (선택) 예: 고수 빼 주세요"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>식후 음료</h2><span>테이크아웃 가격</span></div>
+    <div class="place">
+      <div><div class="pl-n">시너지커피 <span>노량진 본점</span></div><div class="pl-m">등용로14길 82 · 2015년부터 노량진에서</div></div>
+      <div class="pl-tag">사옥 근처</div>
+    </div>
+    <div class="drinks" id="drinks"></div>
+    <div class="temp" id="temp">
+      <label><input type="radio" name="temp" value="HOT" checked><span class="dot" style="background:#e5533d"></span>따뜻하게 HOT</label>
+      <label><input type="radio" name="temp" value="ICE"><span class="dot" style="background:#4b9be0"></span>차갑게 ICE</label>
+    </div>
+  </section>
+
+  <div class="made">
+    <div class="md-t">이 신청 페이지도 어사이드로 만들었어요</div>
+    <div class="md-g">
+      <div><b>어사이드가 한 일</b><span>식당·카페 메뉴판과 가격 확인 · 메뉴 구성 제안 · 페이지 제작 · 구글 시트 자동 집계 · 깃허브 게시</span></div>
+      <div><b>사람이 한 일</b><span>식당·카페 선정 · 메뉴 확정 · 문구 검수와 최종 확인</span></div>
+    </div>
+  </div>
+
+  <div class="foot">음식 사진은 무료 스톡 이미지로, 실제 음식과 다를 수 있습니다.<br>가격은 매장 메뉴판 기준이며 비용은 행사에서 일괄 결제합니다.<br>문의 광역본부 콘텐츠지원국</div>
+</div>
+
+<div class="bar"><div class="in"><div class="sum" id="sum"></div><button class="go" id="go" type="button">신청하기</button></div></div>
+
+<div class="modal" id="modal"><div class="sheet">
+  <div class="ic" id="mIc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" stroke="#2f6b4f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h3 id="mT"></h3><p id="mP"></p><div class="btns" id="mB"></div>
+</div></div>
+
+<script>
+const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbx7K58jQycA6oE502hN2W5C0ALjG_Y1W-yO5mkOKNETi6iehzEStOA55mLT2PxxEjFwZw/exec', DEADLINE: '2026-12-04T10:00:00+09:00' };
+const MENUS = [
+  { id:'해물버섯 덮밥', img:'haemul', price:9000, lv:'mild', lvT:'순한 맛', desc:'대표 요리 해물버섯을 밥 위에', def:true },
+  { id:'계란 볶음밥', img:'egg', price:8000, lv:'mild', lvT:'순한 맛', desc:'고슬고슬 볶은 담백한 볶음밥' },
+  { id:'마파두부 덮밥', img:'mapo', price:9000, lv:'hot', lvT:'매콤', desc:'사천식 두부 요리를 밥 위에' },
+  { id:'매운 소고기 덮밥', img:'beef', price:9000, lv:'hot', lvT:'매콤', desc:'고추와 함께 볶은 소고기를 밥 위에' }
+];
+const DRINKS = [
+  { id:'아메리카노', price:1500, def:true },
+  { id:'디카페인 아메리카노', price:3000 },
+  { id:'헤이즐넛 아메리카노', price:2500, best:true },
+  { id:'카페라떼', price:2500 },
+  { id:'바닐라라떼', price:3200 },
+  { id:'크림라떼(연유)', price:3300, best:true, sub:'시너지 대표 메뉴 · 달콤한 연유' },
+  { id:'유자차', price:3700, sub:'카페인 없음' },
+  { id:'캐모마일', price:3500, sub:'카페인 없음' },
+  { id:'안 마심', price:0, none:true, sub:'음료 없이' }
+];
+const $ = id => document.getElementById(id);
+const won = n => n.toLocaleString('ko-KR') + '원';
+const esc = t => String(t||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chk = '<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+$('menus').innerHTML = MENUS.map(m => `<label class="m">
+  <input type="radio" name="menu" value="${m.id}"${m.def?' checked':''}>
+  <div class="ph"><img src="${m.img}.jpg" alt="${m.id}" loading="lazy"></div>
+  ${m.def?'<span class="def">기본</span>':''}<span class="chk">${chk}</span>
+  <div class="tx"><div class="nm">${m.id}</div><div class="pr">${won(m.price)}</div><div class="ds">${m.desc}</div><span class="lv ${m.lv}">${m.lvT}</span></div>
+</label>`).join('');
+$('drinks').innerHTML = DRINKS.map(d => `<label class="dk"><input type="radio" name="drink" value="${d.id}"${d.def?' checked':''}><span class="rd"></span>
+  <span class="dn">${d.id}${d.best?'<span class="best">BEST</span>':''}${d.sub?`<small>${d.sub}</small>`:''}</span><span class="dp">${d.none?'':won(d.price)}</span></label>`).join('');
+
+const val = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+const noDrink = () => val('drink') === '안 마심';
+const dTxt = (drink, temp) => esc(drink) + (drink && drink !== '안 마심' && temp ? ` ${esc(temp)}` : '');
+const closed = Date.now() > new Date(CONFIG.DEADLINE).getTime();
+function refresh(){
+  $('temp').classList.toggle('off', noDrink());
+  $('sum').innerHTML = `<b>${esc(val('menu'))}</b> · <b>${dTxt(val('drink'), val('temp'))}</b>`;
+}
+document.addEventListener('change', refresh); refresh();
+if (closed){ $('closed').style.display='block'; $('go').disabled = true; $('go').textContent='신청 마감'; }
+
+function modal(title, body, buttons, ok=true){
+  $('mT').textContent = title; $('mP').innerHTML = body; $('mIc').style.display = ok ? 'grid' : 'none'; $('mB').innerHTML = '';
+  buttons.forEach(b => { const el = document.createElement('button'); el.className = b.cls||'pri'; el.textContent = b.label; el.onclick = b.on; $('mB').appendChild(el); });
+  $('modal').classList.add('on');
+}
+const hide = () => $('modal').classList.remove('on');
+const reqTxt = r => r ? `<br><span style="opacity:.75">요청: ${esc(r)}</span>` : '';
+const showMine = j => { $('mine').style.display='block'; $('mine').innerHTML = `내 신청: <b>${esc(j.menu)}</b> · <b>${dTxt(j.drink, j.temp)}</b> <span style="opacity:.7">(다시 신청하면 바뀝니다)</span>`; };
+
+async function send(overwrite){
+  const data = { name:$('name').value.trim(), menu:val('menu'), req:$('req').value.trim(), drink:val('drink'), temp: noDrink() ? '' : val('temp'), overwrite:!!overwrite };
+  $('go').disabled = true; $('go').textContent = '보내는 중...';
+  try{
+    const j = await (await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify(data) })).json();
+    if (j.status==='exists'){
+      modal('이미 신청하셨어요', `${esc(data.name)} 님은 이미 신청하셨어요.<br>지금: <b>${esc(j.menu)} · ${dTxt(j.drink, j.temp)}</b><br>새로: <b>${esc(data.menu)} · ${dTxt(data.drink, data.temp)}</b><br>새로 고른 것으로 바꿀까요?`,
+        [{label:'새로 고른 것으로 변경', on:()=>{hide(); send(true);}}, {label:'그대로 두기', cls:'sec', on:hide}], false);
+    } else if (j.status==='ok' || j.status==='updated'){
+      try { localStorage.setItem('lunch1207', data.name); } catch(e){}
+      showMine(j);
+      modal(j.status==='ok'?'신청 완료':'변경 완료', `<b>${esc(data.name)}</b> 님<br><b>${esc(j.menu)}</b> · <b>${dTxt(j.drink, j.temp)}</b>${reqTxt(j.req)}<br><br>12월 7일에 뵙겠습니다.`, [{label:'확인', on:hide}]);
+    } else modal('신청이 안 됐어요', esc(j.message) || '잠시 후 다시 시도해 주세요.', [{label:'확인', on:hide}], false);
+  }catch(e){ modal('연결이 원활하지 않아요', '잠시 후 다시 시도해 주세요.', [{label:'확인', on:hide}], false); }
+  finally{ if(!closed){ $('go').disabled = false; $('go').textContent = '신청하기'; } }
+}
+$('go').onclick = () => {
+  if (!$('name').value.trim()){ modal('이름을 적어 주세요', '', [{label:'확인', on:()=>{hide(); $('name').focus();}}], false); return; }
+  send(false);
+};
+(async () => {
+  try{
+    const saved = localStorage.getItem('lunch1207'); if (!saved) return;
+    $('name').value = saved;
+    const j = await (await fetch(`${CONFIG.API_URL}?action=lookup&name=${encodeURIComponent(saved)}`)).json();
+    if (j.status==='found'){
+      showMine(j);
+      const set = (n, v) => { const el = document.querySelector(`input[name="${n}"][value="${v}"]`); if (el) el.checked = true; };
+      set('menu', j.menu); set('drink', j.drink); if (j.temp) set('temp', j.temp); if (j.req) $('req').value = j.req;
+      refresh();
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
