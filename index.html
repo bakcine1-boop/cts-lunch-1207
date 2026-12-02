@@ -70,6 +70,7 @@
   .m .lv{display:inline-block;font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;margin-top:7px}
   .lv.mild{background:#eef3e6;color:#47652a}
   .lv.hot{background:#fdeceb;color:#b3261e}
+  .lv.sweet{background:#fff1e0;color:#9a5a10}
   .m .def{position:absolute;top:8px;left:8px;font-size:12px;font-weight:800;background:var(--y);color:#1a1300;padding:3px 8px;border-radius:999px}
   .m .chk{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid #cfd6e0;display:grid;place-items:center}
   .m .chk svg{opacity:0}
@@ -142,7 +143,7 @@
 
 <div class="wrap">
   <div class="notice">
-    <div class="n-t">신청하지 않으면 <em>해물버섯 덮밥</em>과 <em>아메리카노(HOT)</em>로 준비해요</div>
+    <div class="n-t">신청하지 않으면 <em>해물버섯 덮밥</em>과 <em>아메리카노 블루(HOT)</em>로 준비해요</div>
     <div class="n-d">식당에 금요일 정오까지 메뉴를 알려야 해서 <b>12월 4일(금) 오전 10시</b>에 마감합니다. 1인 1메뉴, 음료 1잔입니다.</div>
   </div>
   <div class="mine" id="mine"></div>
@@ -154,7 +155,7 @@
   </section>
 
   <section>
-    <div class="sh"><h2>점심 메뉴</h2><span>밥 메뉴 4가지 중 하나</span></div>
+    <div class="sh"><h2>점심 메뉴</h2><span>취복루 대표 덮밥 4가지</span></div>
     <div class="place">
       <div><div class="pl-n">취복루 <span>聚福樓</span></div><div class="pl-m">노량진로 96 2층 · 정통 중화요리</div></div>
       <div class="pl-tag">사옥 바로 옆</div>
@@ -198,21 +199,18 @@
 const PRE_URL = 'https://beyond.churchhistory.kr/pre.html';
 const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbx7K58jQycA6oE502hN2W5C0ALjG_Y1W-yO5mkOKNETi6iehzEStOA55mLT2PxxEjFwZw/exec', DEADLINE: '2026-12-04T10:00:00+09:00' };
 const MENUS = [
-  { id:'해물버섯 덮밥', img:'haemul', price:9000, lv:'mild', lvT:'순한 맛', desc:'대표 요리 해물버섯을 밥 위에', def:true },
-  { id:'계란 볶음밥', img:'egg', price:8000, lv:'mild', lvT:'순한 맛', desc:'고슬고슬 볶은 담백한 볶음밥' },
-  { id:'마파두부 덮밥', img:'mapo', price:9000, lv:'hot', lvT:'매콤', desc:'사천식 두부 요리를 밥 위에' },
-  { id:'매운 소고기 덮밥', img:'beef', price:9000, lv:'hot', lvT:'매콤', desc:'고추와 함께 볶은 소고기를 밥 위에' }
+  { id:'해물버섯 덮밥', img:'haemul', price:9000, lv:'mild', lvT:'순한 맛', desc:'해물과 버섯을 볶아 밥 위에', def:true },
+  { id:'어향가지 덮밥', img:'eohyang', price:8000, lv:'sweet', lvT:'새콤달콤', desc:'달콤새콤한 소스의 가지 볶음' },
+  { id:'지삼선 덮밥', img:'jisamsun', price:9000, lv:'mild', lvT:'순한 맛', desc:'가지·감자·피망 볶음' },
+  { id:'토마토 계란 덮밥', img:'tomato', price:8000, lv:'mild', lvT:'순한 맛', desc:'토마토와 계란을 부드럽게 볶아' }
 ];
 const DRINKS = [
-  { id:'아메리카노', price:1500, def:true },
-  { id:'디카페인 아메리카노', price:3000 },
-  { id:'헤이즐넛 아메리카노', price:2500, best:true },
+  { id:'아메리카노 블루', price:1500, def:true, sub:'기본 원두' },
+  { id:'아메리카노 오렌지', price:1800, sub:'다른 원두 (+300원)' },
   { id:'카페라떼', price:2500 },
-  { id:'바닐라라떼', price:3200 },
-  { id:'크림라떼(연유)', price:3300, best:true, sub:'시너지 대표 메뉴 · 달콤한 연유' },
+  { id:'크림라떼(연유)', price:3300, best:true, sub:'달콤한 연유 라떼' },
   { id:'유자차', price:3700, sub:'카페인 없음' },
-  { id:'캐모마일', price:3500, sub:'카페인 없음' },
-  { id:'안 마심', price:0, none:true, sub:'음료 없이' }
+  { id:'안 마심', price:0, none:true }
 ];
 const $ = id => document.getElementById(id);
 const won = n => n.toLocaleString('ko-KR') + '원';
@@ -226,7 +224,7 @@ $('menus').innerHTML = MENUS.map(m => `<label class="m">
   <div class="tx"><div class="nm">${m.id}</div><div class="pr">${won(m.price)}</div><div class="ds">${m.desc}</div><span class="lv ${m.lv}">${m.lvT}</span></div>
 </label>`).join('');
 $('drinks').innerHTML = DRINKS.map(d => `<label class="dk"><input type="radio" name="drink" value="${d.id}"${d.def?' checked':''}><span class="rd"></span>
-  <span class="dn">${d.id}${d.best?'<span class="best">BEST</span>':''}${d.sub?`<small>${d.sub}</small>`:''}</span><span class="dp">${d.none?'':won(d.price)}</span></label>`).join('');
+  <span class="dn">${d.id}${d.best?'<span class="best">대표</span>':''}${d.sub?`<small>${d.sub}</small>`:''}</span><span class="dp">${d.none?'':won(d.price)}</span></label>`).join('');
 
 const val = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value;
 const noDrink = () => val('drink') === '안 마심';
