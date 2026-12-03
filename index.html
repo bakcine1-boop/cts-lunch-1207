@@ -278,7 +278,7 @@ async function send(overwrite){
     } else if (j.status==='ok' || j.status==='updated'){
       try { localStorage.setItem('lunch1207', data.name); } catch(e){}
       showMine(j);
-      modal(j.status==='ok'?'신청 완료':'변경 완료', `<b>${esc(data.name)}</b> 님<br><b>${esc(j.menu)}</b> · <b>${dTxt(j.drink, j.temp, j.dnote)}</b>${reqTxt(j.req)}<br><br>12월 7일에 뵙겠습니다.`, [{label:'확인', on:hide}]);
+      modal(j.status==='ok'?'신청 완료':'변경 완료', `<b>${esc(data.name)}</b> 님, 아래와 같이 신청되었습니다.<br><br>점심 <b>${esc(j.menu)}</b><br>음료 <b>${dTxt(j.drink, j.temp, j.dnote)}</b>${reqTxt(j.req)}`, [{label:'확인', on:hide}]);
     } else modal('신청이 안 됐어요', esc(j.message) || '잠시 후 다시 시도해 주세요.', [{label:'확인', on:hide}], false);
   }catch(e){ modal('연결이 원활하지 않아요', '잠시 후 다시 시도해 주세요.', [{label:'확인', on:hide}], false); }
   finally{ if(!closed){ $('go').disabled = false; $('go').textContent = '신청하기'; } }
